@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Apex Fitness — strength training, HIIT, boxing, spin and yoga in one 12,000 sq ft gym. First workout free." />
+<link rel="icon" href="data:," />
+<title>Apex Fitness Gym — Train Hard. Stay Strong.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0c0e;
+    --bg-2:#101318;
+    --panel:#15181d;
+    --panel-2:#1a1e24;
+    --line:#262b32;
+    --ink:#f4f6f2;
+    --muted:#a7b0b8;
+    --faint:#6e7780;
+    --accent:#b8f135;
+    --accent-ink:#131a05;
+    --accent-dim:rgba(184,241,53,.12);
+    --red:#ff5a4e;
+    --amber:#ffb02e;
+    --blue:#39b6ff;
+    --radius:14px;
+    --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font-body);font-size:17px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;color:var(--accent);
+    font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--accent)}
+  section{padding:84px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700}
+  .sec-head p{color:var(--muted);margin:14px 0 0}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+    font-size:1.05rem;padding:13px 28px;border-radius:8px;border:2px solid transparent;
+    text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+    min-height:48px;
+  }
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-accent:hover{background:#c9f757}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:#3a4149}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn:active{transform:scale(.98)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(10,12,14,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .2s ease;
+  }
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .logo{font-family:var(--font-display);font-weight:700;font-size:1.65rem;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .logo svg{flex:none}
+  .logo em{font-style:normal;color:var(--accent)}
+  .nav-links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted);padding:10px 2px}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:9px 20px;min-height:42px;font-size:.95rem}
+  .burger{
+    display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;
+    align-items:center;justify-content:center;cursor:pointer;color:var(--ink);
+  }
+  .mobile-menu{display:none;border-top:1px solid var(--line);padding:10px 20px 18px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:12px 4px;text-decoration:none;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-of-type{border-bottom:none}
+  .mobile-menu .btn{width:100%;margin-top:12px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:0;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,12,14,.55) 0%,rgba(10,12,14,.35) 40%,rgba(10,12,14,.92) 88%,var(--bg) 100%),
+               linear-gradient(90deg,rgba(10,12,14,.75) 0%,rgba(10,12,14,.15) 60%);
+  }
+  .hero-inner{position:relative;z-index:2;width:100%;padding-top:150px}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(10,12,14,.65);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:22px;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .hero h1{font-size:clamp(3.2rem,9.5vw,6.8rem);font-weight:700;max-width:11ch;line-height:1}
+  .hero h1 .hl{color:var(--accent)}
+  .hero-sub{color:#d6dcd9;font-size:clamp(1.02rem,2vw,1.2rem);max-width:52ch;margin:20px 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-actions .btn{padding:15px 32px;font-size:1.1rem}
+  .hero-note{margin:16px 0 0;color:var(--muted);font-size:.92rem}
+  .hero-note strong{color:var(--ink)}
+  .stats{
+    margin-top:56px;border-top:1px solid rgba(255,255,255,.14);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .stat{padding:24px 18px 30px;border-left:1px solid rgba(255,255,255,.1)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat b{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;display:block;line-height:1}
+  .stat b i{font-style:normal;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.9rem;font-weight:500}
+
+  /* ---------- Ticker ---------- */
+  .ticker{background:var(--accent);color:var(--accent-ink);overflow:hidden;padding:11px 0;transform:rotate(0deg)}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+  .ticker span{
+    font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+    font-size:1.05rem;padding:0 18px;white-space:nowrap;display:flex;align-items:center;gap:36px;
+  }
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- Programs ---------- */
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .prog{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .prog figure{margin:0;aspect-ratio:16/10;overflow:hidden}
+  .prog figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .prog:hover figure img{transform:scale(1.05)}
+  .prog-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .prog-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .prog h3{font-size:1.55rem;font-weight:600}
+  .level{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--accent-dim);color:var(--accent);white-space:nowrap}
+  .level.hot{background:rgba(255,90,78,.14);color:#ff8a80}
+  .level.calm{background:rgba(57,182,255,.13);color:#7cc9ff}
+  .prog p{color:var(--muted);margin:0;font-size:.97rem;flex:1}
+  .prog-meta{display:flex;gap:18px;color:var(--faint);font-size:.88rem;font-weight:600;border-top:1px solid var(--line);padding-top:14px}
+  .prog-meta span{display:inline-flex;align-items:center;gap:6px}
+  .prog-meta svg{color:var(--accent)}
+
+  /* ---------- Schedule ---------- */
+  #schedule{background:var(--bg-2);border-block:1px solid var(--line)}
+  .day-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .day-tab{
+    font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:8px;
+    padding:10px 20px;cursor:pointer;min-height:44px;
+  }
+  .day-tab:hover{color:var(--ink);border-color:#3a4149}
+  .day-tab.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .sched-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .sched-row{
+    display:grid;grid-template-columns:150px 1fr auto auto;gap:16px;align-items:center;
+    padding:17px 22px;background:var(--panel);border-bottom:1px solid var(--line);
+  }
+  .sched-row:last-child{border-bottom:none}
+  .sched-row:nth-child(even){background:var(--panel-2)}
+  .sched-time{font-family:var(--font-display);font-weight:600;font-size:1.15rem;letter-spacing:.03em}
+  .sched-time small{display:block;font-family:var(--font-body);font-size:.8rem;color:var(--faint);font-weight:500;letter-spacing:0}
+  .sched-name{font-weight:700;font-size:1.05rem}
+  .sched-coach{color:var(--muted);font-size:.92rem}
+  .sched-spots{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .sched-spots.low{color:#ff8a80;background:rgba(255,90,78,.13)}
+  .sched-note{color:var(--faint);font-size:.9rem;margin:16px 2px 0}
+
+  /* ---------- Trainers ---------- */
+  .trainer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .trainer{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .trainer figure{margin:0;aspect-ratio:4/4.4;overflow:hidden}
+  .trainer figure img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
+  .trainer:hover figure img{transform:scale(1.04)}
+  .trainer-body{padding:20px}
+  .trainer h3{font-size:1.5rem;font-weight:600}
+  .trainer .role{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 10px}
+  .trainer p{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+  .trainer-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .trainer-tags span{font-size:.78rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  /* ---------- Pricing ---------- */
+  #pricing{background:var(--bg-2);border-block:1px solid var(--line)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  .plan{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px 28px;display:flex;flex-direction:column;position:relative;
+  }
+  .plan.popular{border-color:var(--accent);background:linear-gradient(180deg,rgba(184,241,53,.07),var(--panel) 55%)}
+  .plan-flag{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-weight:700;
+    text-transform:uppercase;letter-spacing:.1em;font-size:.85rem;padding:5px 16px;border-radius:999px;white-space:nowrap;
+  }
+  .plan h3{font-size:1.4rem;font-weight:600;color:var(--muted)}
+  .plan .amount{font-family:var(--font-display);font-weight:700;font-size:3.4rem;line-height:1;margin:12px 0 2px}
+  .plan .amount sup{font-size:1.6rem;top:-.9em;position:relative}
+  .plan .per{color:var(--faint);font-size:.95rem}
+  .plan .save{display:inline-block;margin-top:12px;font-size:.85rem;font-weight:700;color:var(--accent);background:var(--accent-dim);border-radius:6px;padding:4px 10px}
+  .plan ul{list-style:none;margin:24px 0 28px;padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:1}
+  .plan li{display:flex;gap:10px;color:var(--muted);font-size:.97rem;align-items:flex-start}
+  .plan li svg{flex:none;margin-top:3px;color:var(--accent)}
+  .plan li.off{color:var(--faint)}
+  .plan li.off svg{color:var(--faint)}
+  .plan .btn{width:100%}
+  .price-note{text-align:center;color:var(--faint);font-size:.92rem;margin:26px 0 0}
+
+  /* ---------- BMI ---------- */
+  .bmi-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .bmi-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .field{margin-bottom:22px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:10px}
+  .field label output{color:var(--accent);font-family:var(--font-display);font-size:1.15rem;font-weight:700;letter-spacing:.03em}
+  input[type="range"]{width:100%;accent-color:var(--accent);height:36px;cursor:pointer;padding:0}
+  .range-marks{display:flex;justify-content:space-between;color:var(--faint);font-size:.78rem;margin-top:2px}
+  .bmi-result{text-align:center;padding:8px 0 4px}
+  .bmi-value{font-family:var(--font-display);font-weight:700;font-size:4.6rem;line-height:1}
+  .bmi-cat{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:1.35rem;margin-top:4px}
+  .bmi-gauge{position:relative;height:12px;border-radius:99px;margin:26px 0 8px;background:linear-gradient(90deg,var(--blue) 0 25%,#58d977 25% 50%,var(--amber) 50% 75%,var(--red) 75% 100%)}
+  .bmi-marker{
+    position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--bg);
+    transform:translate(-50%,-50%);transition:left .35s ease;box-shadow:0 2px 8px rgba(0,0,0,.5);
+  }
+  .bmi-scale{display:flex;justify-content:space-between;color:var(--faint);font-size:.78rem}
+  .bmi-tip{color:var(--muted);font-size:.95rem;margin:20px 0 0;text-align:left}
+  .bmi-healthy{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .bmi-healthy strong{color:var(--ink)}
+
+  /* ---------- Testimonials ---------- */
+  #stories{background:var(--bg-2);border-block:1px solid var(--line)}
+  .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .story{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px}
+  .stars{display:flex;gap:3px;color:var(--accent)}
+  .story blockquote{margin:0;font-size:1.05rem;line-height:1.6;color:#e6eae4}
+  .story-who{display:flex;align-items:center;gap:13px;margin-top:auto}
+  .avatar{
+    width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    background:var(--accent-dim);color:var(--accent);font-family:var(--font-display);font-weight:700;font-size:1.15rem;
+  }
+  .story-who b{display:block;font-size:1rem}
+  .story-who span{color:var(--faint);font-size:.87rem}
+  .result-chip{margin-left:auto;text-align:right}
+  .result-chip b{font-family:var(--font-display);font-size:1.3rem;color:var(--accent);display:block;line-height:1}
+  .result-chip span{font-size:.75rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- Trial / CTA ---------- */
+  .trial-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .trial-copy h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700}
+  .trial-copy p{color:var(--muted);margin:16px 0 0;max-width:46ch}
+  .trial-perks{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+  .trial-perks li{display:flex;gap:11px;align-items:flex-start;font-weight:500}
+  .trial-perks svg{flex:none;color:var(--accent);margin-top:3px}
+  .trial-fig{margin:34px 0 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .trial-fig img{width:100%;height:210px;object-fit:cover}
+  form.trial-form{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  form.trial-form h3{font-size:1.6rem;font-weight:600;margin-bottom:6px}
+  form.trial-form .form-sub{color:var(--muted);font-size:.93rem;margin:0 0 22px}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .f-group{margin-bottom:14px}
+  .f-group label{display:block;font-weight:600;font-size:.88rem;margin-bottom:7px}
+  .f-group input,.f-group select{
+    width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);
+    font-family:var(--font-body);font-size:1rem;padding:11px 13px;min-height:46px;
+  }
+  .f-group input::placeholder{color:var(--faint)}
+  .f-group input:focus,.f-group select:focus{border-color:var(--accent);outline:none}
+  form.trial-form .btn{width:100%;margin-top:6px}
+  .form-fine{color:var(--faint);font-size:.83rem;text-align:center;margin:13px 0 0}
+  .form-success{display:none;text-align:center;padding:26px 6px 10px}
+  .form-success.show{display:block}
+  .form-success .tick{
+    width:64px;height:64px;border-radius:50%;background:var(--accent-dim);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  .form-success h3{font-size:1.7rem;margin-bottom:8px}
+  .form-success p{color:var(--muted);margin:0 auto;max-width:36ch}
+  .form-success p strong{color:var(--ink)}
+
+  /* ---------- Footer ---------- */
+  footer{background:#07090b;border-top:1px solid var(--line);padding:64px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:48px}
+  .foot-grid h4{font-family:var(--font-display);font-size:1.15rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .foot-grid a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  .foot-grid a:hover{color:var(--accent)}
+  .foot-grid p,.foot-grid li{color:var(--muted);font-size:.95rem}
+  .foot-about p{margin:14px 0 0;max-width:32ch}
+  .foot-contact li{display:flex;gap:10px;align-items:flex-start}
+  .foot-contact svg{flex:none;color:var(--accent);margin-top:3px}
+  .foot-bottom{border-top:1px solid var(--line);padding:22px 0 26px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--faint);font-size:.88rem}
+  .foot-bottom .credit{color:var(--muted)}
+  .foot-bottom .credit strong{color:var(--ink)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .prog-grid{grid-template-columns:repeat(2,1fr)}
+    .trainer-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .nav-cta .btn{display:none}
+    .burger{display:inline-flex}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:20px 14px 24px}
+    .stat:nth-child(3){border-left:none;padding-left:0}
+    .price-grid,.story-grid,.bmi-grid,.trial-grid{grid-template-columns:1fr}
+    .bmi-grid,.trial-grid{gap:28px}
+    .plan.popular{order:-1}
+    .sched-row{grid-template-columns:104px 1fr;grid-template-rows:auto auto}
+    .sched-coach{grid-column:2}
+    .sched-spots{grid-column:2;justify-self:start}
+    section{padding:64px 0}
+  }
+  @media (max-width:560px){
+    .prog-grid,.trainer-grid{grid-template-columns:1fr}
+    .f-row{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%}
+    .stat b{font-size:1.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker-track{animation:none}
+    .prog figure img,.trainer figure img{transition:none}
+    .bmi-marker{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Apex Fitness home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 22 21H17.6L12 10.6 6.4 21H2L12 3Z" fill="#b8f135"/></svg>
+      Apex<em>Fitness</em>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#bmi">BMI Calculator</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-accent" href="#trial">Join Now</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#programs">Programs</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#bmi">BMI Calculator</a>
+    <a class="btn btn-accent" href="#trial">Join Now — First Workout Free</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-media"><img src="assets/hero.jpg" alt="Inside Apex Fitness — rows of dumbbells, benches and squat racks under strip lighting" fetchpriority="high" /></div>
+    <div class="wrap hero-inner">
+      <p class="hero-badge"><span class="dot"></span> Now open — no joining fee this month</p>
+      <h1>Stronger <span class="hl">Every</span> Single Rep</h1>
+      <p class="hero-sub">12,000 sq ft of iron, cardio and coaching under one roof. World-class equipment, 60+ classes a week and trainers who actually track your progress — your first workout is on us.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#pricing">Join Now</a>
+        <a class="btn btn-ghost" href="#trial">Claim Free Trial</a>
+      </div>
+      <p class="hero-note">Plans from <strong>$29/month</strong> · No lock-in contracts · Cancel anytime</p>
+      <div class="stats">
+        <div class="stat"><b><span data-count="2500">2,500</span><i>+</i></b><span>Active members</span></div>
+        <div class="stat"><b><span data-count="25">25</span><i>+</i></b><span>Certified trainers</span></div>
+        <div class="stat"><b><span data-count="12000">12,000</span></b><span>Sq ft training floor</span></div>
+        <div class="stat"><b><span data-count="60">60</span><i>+</i></b><span>Classes every week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Strength <i>◆</i> HIIT <i>◆</i> Boxing <i>◆</i> Spin <i>◆</i> Yoga <i>◆</i> Personal Training <i>◆</i> Open 5 AM – 11 PM <i>◆</i></span>
+      <span>Strength <i>◆</i> HIIT <i>◆</i> Boxing <i>◆</i> Spin <i>◆</i> Yoga <i>◆</i> Personal Training <i>◆</i> Open 5 AM – 11 PM <i>◆</i></span>
+    </div>
+  </div>
+
+  <!-- ================= PROGRAMS ================= -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Train With Purpose</p>
+        <h2>Programs Built For Every Goal</h2>
+        <p>Whether you are chasing a bigger deadlift, your first 5K or just more energy in your day — there is a coached program here with your name on it. Every membership includes all of them.</p>
+      </div>
+      <div class="prog-grid">
+
+        <article class="prog">
+          <figure><img src="assets/strength.jpg" alt="Member performing a heavy barbell deadlift in the strength zone" loading="lazy" /></figure>
+          <div class="prog-body">
+            <div class="prog-top"><h3>Strength Training</h3><span class="level">All Levels</span></div>
+            <p>Barbell-first coaching on squat, bench, deadlift and press. Structured progressive programs, platform access and form checks from floor coaches.</p>
+            <div class="prog-meta">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 17.5 5.5 5.5 0 0 1 6.5 12C6.5 7 11 6 12 2Z"/></svg>~450 kcal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prog">
+          <figure><img src="assets/hiit.jpg" alt="Group HIIT class training with kettlebells and ropes" loading="lazy" /></figure>
+          <div class="prog-body">
+            <div class="prog-top"><h3>HIIT Burn</h3><span class="level hot">High Intensity</span></div>
+            <p>45 minutes of sled pushes, battle ropes and intervals that torch calories long after you leave. Heart-rate tracked, coach-led, never the same workout twice.</p>
+            <div class="prog-meta">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 17.5 5.5 5.5 0 0 1 6.5 12C6.5 7 11 6 12 2Z"/></svg>~600 kcal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prog">
+          <figure><img src="assets/spin.webp" alt="Instructor leading an indoor cycling class on stationary bikes" loading="lazy" /></figure>
+          <div class="prog-body">
+            <div class="prog-top"><h3>Spin &amp; Cycle</h3><span class="level">All Levels</span></div>
+            <p>Rhythm rides and power-based sessions in our dedicated cycle studio. Big screens, bigger playlists, and leaderboards if you want the competition.</p>
+            <div class="prog-meta">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50 min</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 17.5 5.5 5.5 0 0 1 6.5 12C6.5 7 11 6 12 2Z"/></svg>~550 kcal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prog">
+          <figure><img src="assets/boxing.jpg" alt="Boxing gloves hanging in the combat training area" loading="lazy" /></figure>
+          <div class="prog-body">
+            <div class="prog-top"><h3>Boxing &amp; Combat</h3><span class="level hot">High Intensity</span></div>
+            <p>Bag rounds, pad work and footwork drills with a former amateur champion. Build fight fitness, fast hands and serious confidence — no experience needed.</p>
+            <div class="prog-meta">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 17.5 5.5 5.5 0 0 1 6.5 12C6.5 7 11 6 12 2Z"/></svg>~700 kcal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prog">
+          <figure><img src="assets/yoga.jpg" alt="Member in an advanced yoga pose during a mobility session" loading="lazy" /></figure>
+          <div class="prog-body">
+            <div class="prog-top"><h3>Yoga &amp; Mobility</h3><span class="level calm">Low Impact</span></div>
+            <p>Sunrise flows, deep-stretch evenings and mobility work that keeps your joints happy and your lifts safe. The perfect balance to hard training days.</p>
+            <div class="prog-meta">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>55 min</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 17.5 5.5 5.5 0 0 1 6.5 12C6.5 7 11 6 12 2Z"/></svg>~200 kcal</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="prog">
+          <figure><img src="assets/gym-wide.jpg" alt="The Apex Fitness free-weights floor with dumbbell racks and mirrors" loading="lazy" /></figure>
+          <div class="prog-body">
+            <div class="prog-top"><h3>Personal Training</h3><span class="level">1-on-1</span></div>
+            <p>A coach, a plan and full accountability. Custom programming, nutrition targets and monthly body-composition scans — the fastest route to your goal.</p>
+            <div class="prog-meta">
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-3 5-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 17.5 5.5 5.5 0 0 1 6.5 12C6.5 7 11 6 12 2Z"/></svg>Tailored</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section id="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Weekly Timetable</p>
+        <h2>Class Schedule</h2>
+        <p>Pick a day to see what's on. Classes are included in every membership — just show up 10 minutes early, no booking needed for most sessions.</p>
+      </div>
+      <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Day of week"></div>
+      <div class="sched-list" id="schedList"></div>
+      <p class="sched-note">Open gym access runs alongside all classes, 5:00 AM – 11:00 PM, seven days a week. Schedule may change on public holidays.</p>
+    </div>
+  </section>
+
+  <!-- ================= TRAINERS ================= -->
+  <section id="trainers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Meet The Coaches</p>
+        <h2>Trainers Who Push You Further</h2>
+        <p>Certified, experienced and on the floor every day — not hiding in an office. Say hello, ask for a form check, or book a 1-on-1.</p>
+      </div>
+      <div class="trainer-grid">
+
+        <article class="trainer">
+          <figure><img src="assets/trainer-marcus.jpg" alt="Head coach Daniel Reed standing in the gym with arms crossed" loading="lazy" /></figure>
+          <div class="trainer-body">
+            <h3>Daniel Reed</h3>
+            <p class="role">Head Coach · Strength</p>
+            <p>12 years under the bar and 40+ powerlifting medals coached. Daniel builds the strength programs and still leads the 6 AM lifting club.</p>
+            <div class="trainer-tags"><span>Powerlifting</span><span>12 yrs exp</span><span>IPF Coach</span></div>
+          </div>
+        </article>
+
+        <article class="trainer">
+          <figure><img src="assets/trainer-sarah.jpg" alt="HIIT and conditioning coach Maya Torres smiling in the gym" loading="lazy" /></figure>
+          <div class="trainer-body">
+            <h3>Maya Torres</h3>
+            <p class="role">HIIT &amp; Conditioning</p>
+            <p>Former track sprinter whose HIIT Burn classes are legendary — high energy, zero boring workouts, and playlists she makes herself.</p>
+            <div class="trainer-tags"><span>HIIT Burn</span><span>Fat Loss</span><span>8 yrs exp</span></div>
+          </div>
+        </article>
+
+        <article class="trainer">
+          <figure><img src="assets/trainer-james.jpg" alt="Personal trainer Chris Bell wearing a personal trainer shirt" loading="lazy" /></figure>
+          <div class="trainer-body">
+            <h3>Chris Bell</h3>
+            <p class="role">Personal Training · Boxing</p>
+            <p>Ex-amateur boxer turned transformation coach. Chris specialises in first-timers — patient with beginners, ruthless with excuses.</p>
+            <div class="trainer-tags"><span>Boxing</span><span>1-on-1</span><span>10 yrs exp</span></div>
+          </div>
+        </article>
+
+        <article class="trainer">
+          <figure><img src="assets/trainer-emma.jpg" alt="Yoga and mobility instructor Anna Kovac with arms crossed" loading="lazy" /></figure>
+          <div class="trainer-body">
+            <h3>Anna Kovac</h3>
+            <p class="role">Yoga &amp; Mobility</p>
+            <p>500-hour certified yoga teacher who works with our lifters on hips, shoulders and spine health. Her Sunday stretch class books out fast.</p>
+            <div class="trainer-tags"><span>Yoga</span><span>Mobility</span><span>9 yrs exp</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Membership</p>
+        <h2>Simple Pricing, No Surprises</h2>
+        <p>Every plan includes the full gym floor, all group classes and locker room access. No joining fee this month, no lock-in contracts — pause or cancel anytime.</p>
+      </div>
+      <div class="price-grid">
+
+        <article class="plan">
+          <h3>Monthly</h3>
+          <p class="amount"><sup>$</sup>29</p>
+          <p class="per">per month, billed monthly</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Full gym floor access (5 AM – 11 PM)</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>All 60+ weekly group classes</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Locker room &amp; showers</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>1 free fitness assessment</li>
+            <li class="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Personal training sessions</li>
+            <li class="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Guest passes</li>
+          </ul>
+          <button class="btn btn-ghost" data-plan="Monthly — $29/month">Choose Monthly</button>
+        </article>
+
+        <article class="plan popular">
+          <span class="plan-flag">Most Popular</span>
+          <h3>Annual</h3>
+          <p class="amount"><sup>$</sup>249</p>
+          <p class="per">per year — works out to $20.75/month</p>
+          <span class="save">Save 28% vs monthly</span>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Everything in Monthly</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>2 personal training sessions included</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Custom nutrition plan</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>4 guest passes per year</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Freeze up to 30 days free</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Priority class booking</li>
+          </ul>
+          <button class="btn btn-accent" data-plan="Annual — $249/year">Choose Annual</button>
+        </article>
+
+        <article class="plan">
+          <h3>Quarterly</h3>
+          <p class="amount"><sup>$</sup>75</p>
+          <p class="per">per quarter — works out to $25/month</p>
+          <span class="save">Save 14% vs monthly</span>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Everything in Monthly</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>1 personal training session included</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Monthly body-composition scan</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>1 guest pass per quarter</li>
+            <li class="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Custom nutrition plan</li>
+            <li class="off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Priority class booking</li>
+          </ul>
+          <button class="btn btn-ghost" data-plan="Quarterly — $75/quarter">Choose Quarterly</button>
+        </article>
+
+      </div>
+      <p class="price-note">Students and first responders get 15% off any plan with ID. Prices in USD. Every plan starts with a free trial workout.</p>
+    </div>
+  </section>
+
+  <!-- ================= BMI ================= -->
+  <section id="bmi">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Know Your Starting Point</p>
+        <h2>BMI Calculator</h2>
+        <p>Drag the sliders to your height and weight. Your Body Mass Index updates instantly — a useful first number before your free fitness assessment.</p>
+      </div>
+      <div class="bmi-grid">
+        <div class="bmi-card">
+          <div class="field">
+            <label for="heightRange">Height <output id="heightOut" for="heightRange">178 cm</output></label>
+            <input type="range" id="heightRange" min="120" max="220" value="178" step="1" />
+            <div class="range-marks"><span>120 cm</span><span>220 cm</span></div>
+          </div>
+          <div class="field">
+            <label for="weightRange">Weight <output id="weightOut" for="weightRange">82 kg</output></label>
+            <input type="range" id="weightRange" min="35" max="180" value="82" step="1" />
+            <div class="range-marks"><span>35 kg</span><span>180 kg</span></div>
+          </div>
+        </div>
+        <div class="bmi-card">
+          <div class="bmi-result">
+            <div class="bmi-value" id="bmiValue">25.9</div>
+            <div class="bmi-cat" id="bmiCat">Overweight</div>
+            <div class="bmi-gauge"><div class="bmi-marker" id="bmiMarker"></div></div>
+            <div class="bmi-scale"><span>Underweight<br />&lt; 18.5</span><span>Healthy<br />18.5 – 24.9</span><span>Overweight<br />25 – 29.9</span><span>Obese<br />30 +</span></div>
+            <p class="bmi-healthy" id="bmiHealthy"></p>
+            <p class="bmi-tip" id="bmiTip"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section id="stories">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Member Stories</p>
+        <h2>Real People. Real Results.</h2>
+        <p>2,500+ members train at Apex every week. Here is what a few of them say about the place.</p>
+      </div>
+      <div class="story-grid">
+
+        <article class="story">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg>
+          </div>
+          <blockquote>"I joined for the free trial and never left. Maya's HIIT classes plus a simple nutrition plan from the coaches — down 18 kilos and my blood pressure is normal for the first time in a decade."</blockquote>
+          <div class="story-who">
+            <span class="avatar">SR</span>
+            <div><b>Samira Rahman</b><span>Member since 2023</span></div>
+            <div class="result-chip"><b>−18 kg</b><span>in 7 months</span></div>
+          </div>
+        </article>
+
+        <article class="story">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg>
+          </div>
+          <blockquote>"As a beginner I was nervous about the weights floor. Daniel checked my form on day one and built me a program. A year later I deadlift double my bodyweight — and I actually look forward to 6 AM."</blockquote>
+          <div class="story-who">
+            <span class="avatar">JO</span>
+            <div><b>James Okafor</b><span>Member since 2024</span></div>
+            <div class="result-chip"><b>180 kg</b><span>deadlift PR</span></div>
+          </div>
+        </article>
+
+        <article class="story">
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg>
+          </div>
+          <blockquote>"The 6 AM spin crew is my favourite part of the day. Clean kit, zero waiting for bikes, and the annual plan pays for itself by March. Best money I spend every year, easily."</blockquote>
+          <div class="story-who">
+            <span class="avatar">EP</span>
+            <div><b>Elena Petrova</b><span>Member since 2022</span></div>
+            <div class="result-chip"><b>212</b><span>classes done</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FREE TRIAL ================= -->
+  <section id="trial">
+    <div class="wrap trial-grid">
+      <div class="trial-copy">
+        <p class="kicker">Start Today</p>
+        <h2>Your First Workout Is Free</h2>
+        <p>No card, no commitment, no sales pitch. Book a free trial and get the full Apex experience — train anywhere on the floor, join any class, and leave with a plan.</p>
+        <ul class="trial-perks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Full access to the gym floor and one group class</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Free 15-minute fitness assessment with a coach</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Locker, towel and shower included</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>Bring a friend free on Saturdays</li>
+        </ul>
+        <figure class="trial-fig"><img src="assets/gym-wide.jpg" alt="Dumbbell racks and mirrored wall on the Apex Fitness training floor" loading="lazy" /></figure>
+      </div>
+
+      <form class="trial-form" id="trialForm" novalidate>
+        <div id="formFields">
+          <h3>Book Your Free Trial</h3>
+          <p class="form-sub">Fill this in and we'll call you within 24 hours to lock in your session.</p>
+          <div class="f-row">
+            <div class="f-group">
+              <label for="fName">Full name</label>
+              <input id="fName" name="name" type="text" placeholder="e.g. Alex Carter" autocomplete="name" required />
+            </div>
+            <div class="f-group">
+              <label for="fPhone">Phone</label>
+              <input id="fPhone" name="phone" type="tel" placeholder="+1 555 000 1234" autocomplete="tel" required />
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="f-row">
+            <div class="f-group">
+              <label for="fGoal">Your main goal</label>
+              <select id="fGoal" name="goal">
+                <option>Lose weight</option>
+                <option>Build muscle</option>
+                <option>Get stronger</option>
+                <option>Improve fitness</option>
+                <option>Learn boxing</option>
+                <option>Just getting started</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="fPlan">Plan you're eyeing</label>
+              <select id="fPlan" name="plan">
+                <option>Not sure yet — just the trial</option>
+                <option>Monthly — $29/month</option>
+                <option>Quarterly — $75/quarter</option>
+                <option>Annual — $249/year</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-accent" type="submit">Claim My Free Trial</button>
+          <p class="form-fine">No spam, ever. We only use your details to arrange your trial session.</p>
+        </div>
+        <div class="form-success" id="formSuccess" role="status">
+          <span class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg></span>
+          <h3>You're Booked In!</h3>
+          <p id="successText">Thanks — your free trial request is in. A coach will call you within 24 hours to confirm your session time.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="logo" href="#top">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 22 21H17.6L12 10.6 6.4 21H2L12 3Z" fill="#b8f135"/></svg>
+          Apex<em>Fitness</em>
+        </a>
+        <p>A 12,000 sq ft strength and fitness gym with coaching that treats you like an athlete — whatever your starting point.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#schedule">Class Schedule</a></li>
+          <li><a href="#trainers">Our Trainers</a></li>
+          <li><a href="#pricing">Membership Pricing</a></li>
+          <li><a href="#trial">Free Trial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <ul>
+          <li>Mon – Sun · 5:00 AM – 11:00 PM</li>
+          <li>Open every day, including holidays</li>
+          <li>Staffed hours: 8 AM – 8 PM daily</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Find Us</h4>
+        <ul class="foot-contact">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>248 Ironworks Avenue, Downtown</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><a href="tel:+15552480137">+1 (555) 248-0137</a></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:train@apexfitnessgym.com">train@apexfitnessgym.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Apex Fitness. All rights reserved.</span>
+      <span class="credit">Sample website built by <strong>Muhammad Umair Uddin</strong> — Full Stack Developer</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Header shadow ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById("burgerBtn");
+  var menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function(e){
+    if(e.target.tagName === "A"){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+
+  /* ---------- Animated stat counters ---------- */
+  var counters = document.querySelectorAll("[data-count]");
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function runCounter(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(reduceMotion){ el.textContent = fmt(target); return; }
+    var start = null, dur = 1400;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ runCounter(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold:.4});
+    counters.forEach(function(c){ io.observe(c); });
+  } else {
+    counters.forEach(runCounter);
+  }
+
+  /* ---------- Schedule ---------- */
+  var SCHEDULE = {
+    "Monday": [
+      {time:"6:00 AM", dur:"45 min", name:"HIIT Burn", coach:"Maya Torres", spots:"8 spots left", low:false},
+      {time:"7:00 AM", dur:"50 min", name:"Spin & Cycle", coach:"Elena Brooks", spots:"Open", low:false},
+      {time:"12:15 PM", dur:"45 min", name:"Lunch Express Strength", coach:"Daniel Reed", spots:"Open", low:false},
+      {time:"5:30 PM", dur:"60 min", name:"Strength Training", coach:"Daniel Reed", spots:"5 spots left", low:true},
+      {time:"7:00 PM", dur:"60 min", name:"Boxing & Combat", coach:"Chris Bell", spots:"Open", low:false}
+    ],
+    "Tuesday": [
+      {time:"6:00 AM", dur:"55 min", name:"Sunrise Yoga", coach:"Anna Kovac", spots:"Open", low:false},
+      {time:"7:00 AM", dur:"45 min", name:"HIIT Burn", coach:"Maya Torres", spots:"Open", low:false},
+      {time:"12:15 PM", dur:"50 min", name:"Spin & Cycle", coach:"Elena Brooks", spots:"6 spots left", low:false},
+      {time:"5:30 PM", dur:"60 min", name:"Olympic Lifting Club", coach:"Daniel Reed", spots:"4 spots left", low:true},
+      {time:"7:00 PM", dur:"55 min", name:"Deep Stretch & Mobility", coach:"Anna Kovac", spots:"Open", low:false}
+    ],
+    "Wednesday": [
+      {time:"6:00 AM", dur:"45 min", name:"HIIT Burn", coach:"Maya Torres", spots:"Open", low:false},
+      {time:"7:00 AM", dur:"60 min", name:"Strength Training", coach:"Daniel Reed", spots:"Open", low:false},
+      {time:"12:15 PM", dur:"45 min", name:"Boxing Fundamentals", coach:"Chris Bell", spots:"7 spots left", low:false},
+      {time:"5:30 PM", dur:"50 min", name:"Spin & Cycle", coach:"Elena Brooks", spots:"Open", low:false},
+      {time:"7:00 PM", dur:"60 min", name:"Boxing & Combat", coach:"Chris Bell", spots:"3 spots left", low:true}
+    ],
+    "Thursday": [
+      {time:"6:00 AM", dur:"55 min", name:"Sunrise Yoga", coach:"Anna Kovac", spots:"Open", low:false},
+      {time:"7:00 AM", dur:"45 min", name:"HIIT Burn", coach:"Maya Torres", spots:"5 spots left", low:true},
+      {time:"12:15 PM", dur:"45 min", name:"Lunch Express Strength", coach:"Daniel Reed", spots:"Open", low:false},
+      {time:"5:30 PM", dur:"60 min", name:"Strength Training", coach:"Daniel Reed", spots:"Open", low:false},
+      {time:"7:00 PM", dur:"55 min", name:"Deep Stretch & Mobility", coach:"Anna Kovac", spots:"Open", low:false}
+    ],
+    "Friday": [
+      {time:"6:00 AM", dur:"45 min", name:"HIIT Burn", coach:"Maya Torres", spots:"Open", low:false},
+      {time:"7:00 AM", dur:"50 min", name:"Spin & Cycle", coach:"Elena Brooks", spots:"Open", low:false},
+      {time:"12:15 PM", dur:"60 min", name:"Boxing & Combat", coach:"Chris Bell", spots:"6 spots left", low:false},
+      {time:"5:30 PM", dur:"60 min", name:"Strength Training", coach:"Daniel Reed", spots:"Open", low:false},
+      {time:"6:45 PM", dur:"55 min", name:"Yoga Flow", coach:"Anna Kovac", spots:"Open", low:false}
+    ],
+    "Saturday": [
+      {time:"8:00 AM", dur:"60 min", name:"Weekend Warrior HIIT", coach:"Maya Torres", spots:"Open", low:false},
+      {time:"9:15 AM", dur:"50 min", name:"Spin & Cycle", coach:"Elena Brooks", spots:"8 spots left", low:false},
+      {time:"10:30 AM", dur:"60 min", name:"Boxing & Combat", coach:"Chris Bell", spots:"Open", low:false},
+      {time:"12:00 PM", dur:"55 min", name:"Yoga Flow", coach:"Anna Kovac", spots:"Open", low:false}
+    ],
+    "Sunday": [
+      {time:"9:00 AM", dur:"55 min", name:"Sunrise Yoga", coach:"Anna Kovac", spots:"Open", low:false},
+      {time:"10:15 AM", dur:"45 min", name:"HIIT Burn (Light)", coach:"Maya Torres", spots:"Open", low:false},
+      {time:"11:30 AM", dur:"60 min", name:"Open Strength Coaching", coach:"Daniel Reed", spots:"Open", low:false},
+      {time:"4:00 PM", dur:"55 min", name:"Deep Stretch & Mobility", coach:"Anna Kovac", spots:"Open", low:false}
+    ]
+  };
+  var days = Object.keys(SCHEDULE);
+  var tabsEl = document.getElementById("dayTabs");
+  var listEl = document.getElementById("schedList");
+  var todayIdx = (new Date().getDay() + 6) % 7; /* Monday = 0 */
+
+  function renderDay(day){
+    listEl.innerHTML = "";
+    SCHEDULE[day].forEach(function(c){
+      var row = document.createElement("div");
+      row.className = "sched-row";
+      var time = document.createElement("div");
+      time.className = "sched-time";
+      time.textContent = c.time;
+      var dur = document.createElement("small");
+      dur.textContent = c.dur;
+      time.appendChild(dur);
+      var name = document.createElement("div");
+      name.className = "sched-name";
+      name.textContent = c.name;
+      var coach = document.createElement("div");
+      coach.className = "sched-coach";
+      coach.textContent = "with " + c.coach;
+      var spots = document.createElement("span");
+      spots.className = "sched-spots" + (c.low ? " low" : "");
+      spots.textContent = c.spots;
+      row.appendChild(time); row.appendChild(name); row.appendChild(coach); row.appendChild(spots);
+      listEl.appendChild(row);
+    });
+  }
+  days.forEach(function(day, i){
+    var b = document.createElement("button");
+    b.className = "day-tab" + (i === todayIdx ? " active" : "");
+    b.textContent = day.slice(0,3);
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === todayIdx ? "true" : "false");
+    b.addEventListener("click", function(){
+      tabsEl.querySelectorAll(".day-tab").forEach(function(t){ t.classList.remove("active"); t.setAttribute("aria-selected","false"); });
+      b.classList.add("active"); b.setAttribute("aria-selected","true");
+      renderDay(day);
+    });
+    tabsEl.appendChild(b);
+  });
+  renderDay(days[todayIdx]);
+
+  /* ---------- BMI calculator ---------- */
+  var hR = document.getElementById("heightRange"), wR = document.getElementById("weightRange");
+  var hO = document.getElementById("heightOut"), wO = document.getElementById("weightOut");
+  var bmiValue = document.getElementById("bmiValue"), bmiCat = document.getElementById("bmiCat");
+  var marker = document.getElementById("bmiMarker"), tip = document.getElementById("bmiTip"), healthy = document.getElementById("bmiHealthy");
+  var CATS = [
+    {max:18.5, name:"Underweight", color:"#39b6ff", tip:"A structured strength program plus a calorie-surplus nutrition plan can help you add healthy muscle mass. Our coaches will build both with you."},
+    {max:25, name:"Healthy", color:"#58d977", tip:"Great base to build from. Now is the perfect time to chase performance goals — strength, endurance or your first pull-up. Our programs keep you progressing."},
+    {max:30, name:"Overweight", color:"#ffb02e", tip:"The most common starting point for our members. Three coached sessions a week plus simple nutrition targets typically moves this number steadily — ask about HIIT Burn."},
+    {max:Infinity, name:"Obese", color:"#ff5a4e", tip:"Every expert was once a beginner. Start with low-impact classes and 1-on-1 coaching — your free assessment includes a plan built around your joints and your pace."}
+  ];
+  function updateBMI(){
+    var h = parseInt(hR.value,10), w = parseInt(wR.value,10);
+    hO.textContent = h + " cm"; wO.textContent = w + " kg";
+    var bmi = w / Math.pow(h/100, 2);
+    bmiValue.textContent = bmi.toFixed(1);
+    var cat = CATS[0];
+    for(var i=0;i<CATS.length;i++){ if(bmi < CATS[i].max){ cat = CATS[i]; break; } }
+    bmiCat.textContent = cat.name;
+    bmiCat.style.color = cat.color;
+    bmiValue.style.color = cat.color;
+    var pct = Math.max(0, Math.min(100, (bmi - 13) / (40 - 13) * 100));
+    marker.style.left = pct + "%";
+    var lo = (18.5 * Math.pow(h/100,2)).toFixed(1), hi = (24.9 * Math.pow(h/100,2)).toFixed(1);
+    healthy.innerHTML = "Healthy weight range for your height: <strong>" + lo + " – " + hi + " kg</strong>";
+    tip.textContent = cat.tip;
+  }
+  hR.addEventListener("input", updateBMI);
+  wR.addEventListener("input", updateBMI);
+  updateBMI();
+
+  /* ---------- Pricing -> prefill trial form ---------- */
+  var planSelect = document.getElementById("fPlan");
+  document.querySelectorAll("[data-plan]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var val = btn.getAttribute("data-plan");
+      for(var i=0;i<planSelect.options.length;i++){
+        if(planSelect.options[i].text === val){ planSelect.selectedIndex = i; break; }
+      }
+      document.getElementById("trial").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth"});
+    });
+  });
+
+  /* ---------- Trial form ---------- */
+  var form = document.getElementById("trialForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName");
+    var email = document.getElementById("fEmail");
+    var phone = document.getElementById("fPhone");
+    var firstBad = null;
+    [name, phone, email].forEach(function(f){
+      var bad = !f.value.trim() || (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));
+      f.style.borderColor = bad ? "#ff5a4e" : "";
+      if(bad && !firstBad) firstBad = f;
+    });
+    if(firstBad){ firstBad.focus(); return; }
+    var firstName = name.value.trim().split(" ")[0];
+    document.getElementById("successText").innerHTML =
+      "Thanks, <strong>" + firstName.replace(/</g,"&lt;") + "</strong> — your free trial request is in. " +
+      "A coach will call <strong>" + phone.value.trim().replace(/</g,"&lt;") + "</strong> within 24 hours to confirm your session time.";
+    document.getElementById("formFields").style.display = "none";
+    document.getElementById("formSuccess").classList.add("show");
+  });
+})();
+</script>
+</body>
+</html>
